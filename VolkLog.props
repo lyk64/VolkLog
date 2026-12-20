@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Import after Microsoft.Cpp.props:  <Import Project="external\VolkLog\VolkLog.props" />
+  If more than one copy of VolkLog is imported, the first wins; set VolkLogDir first to pick one.
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <PropertyGroup Condition="'$(VolkLogDir)' == ''">
+    <VolkLogDir>$(MSBuildThisFileDirectory)</VolkLogDir>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(VolkLogDir)' == '$(MSBuildThisFileDirectory)'">
+    <ExternalIncludePath>$(VolkLogDir)include;$(ExternalIncludePath)</ExternalIncludePath>
+  </PropertyGroup>
+
+  <Target Name="VolkLogCheckCompileSettings" BeforeTargets="ClCompile" Condition="'@(ClCompile)' != ''">
+    <ItemGroup>
+      <_VolkLogCheckedSource Include="@(ClCompile)" Condition="'%(ClCompile.ExcludedFromBuild)' != 'true' and '%(ClCompile.CompileAs)' != 'CompileAsC'" />
+    </ItemGroup>
+    <Error Code="VOLKLOG001"
+           Condition="'%(_VolkLogCheckedSource.LanguageStandard)' == '' or '%(_VolkLogCheckedSource.LanguageStandard)' == 'Default' or '%(_VolkLogCheckedSource.LanguageStandard)' == 'stdcpp14' or '%(_VolkLogCheckedSource.LanguageStandard)' == 'stdcpp17'"
+           Text="VolkLog requires C++20 or later, but this project compiles as '%(_VolkLogCheckedSource.LanguageStandard)'. Set C/C++ > Language > C++ Language Standard to ISO C++20 (/std:c++20) or later." />
+  </Target>
+
+</Project>
