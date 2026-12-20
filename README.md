@@ -18,7 +18,13 @@ A header-only, thread-safe logging library for C++20.
 
 ## Usage
 
-VolkLog is header-only. Add it as a submodule and put `external\VolkLog\include` in your project's **Additional Include Directories**:
+VolkLog is header-only and needs C++20. Add it as a submodule and import its props file after `Microsoft.Cpp.props` in your `.vcxproj`:
+
+```xml
+<Import Project="external\VolkLog\VolkLog.props" />
+```
+
+Then include it:
 
 ```cpp
 #include <VolkLog/log.hh>
